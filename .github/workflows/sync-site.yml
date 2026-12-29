@@ -1,0 +1,76 @@
+name: Sync website releases
+on:
+  release:
+    types: [published, edited, released, unpublished, deleted]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */3 * * *'
+
+permissions:
+  contents: read
+
+# Each run rebuilds the full public list. Never interleave two deliveries.
+concurrency: sync-zgent-folio-site
+
+jobs:
+  sync:
+    if: github.repository == 'Grant-box/ZgentFolio-Releases'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read published releases and sync the website
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SYNC_KEY: ${{ secrets.SITE_RELEASE_SYNC_KEY }}
+        run: |
+          node --input-type=module <<'JS'
+          import { execFileSync } from 'node:child_process'
+          import { createHmac } from 'node:crypto'
+          import { setTimeout as pause } from 'node:timers/promises'
+
+          const { GH_TOKEN, SYNC_KEY, GITHUB_REPOSITORY, GITHUB_EVENT_NAME, GITHUB_EVENT_PATH } = process.env
+          if (!SYNC_KEY) throw Error('Missing website sync key')
+          const api = (...args) => JSON.parse(execFileSync('gh', ['api', ...args], {
+            env: { PATH: process.env.PATH, HOME: process.env.HOME, GH_TOKEN },
+            maxBuffer: 64 * 1024 * 1024, timeout: 45000
+          }))
+          const root = 'repos/' + GITHUB_REPOSITORY + '/releases'
+          const event = JSON.parse((await import('node:fs')).readFileSync(GITHUB_EVENT_PATH))
+          async function sync() {
+            const generatedAt = Date.now()
+            const releases = api(root + '?per_page=100', '--paginate', '--slurp').flat()
+              .filter(r => !r.draft && r.published_at)
+              .map(({tag_name, name, body, published_at, updated_at, prerelease}) =>
+                ({tag_name, name, body, published_at, updated_at, prerelease, draft: false}))
+            if (GITHUB_EVENT_NAME === 'release' && !event.release.draft &&
+                ['published', 'edited', 'released'].includes(event.action)) {
+              const current = releases.find(r => r.tag_name === event.release.tag_name)
+              if (!current || current.updated_at < event.release.updated_at) throw Error('Waiting for GitHub release list')
+            }
+            let latest = null
+            if (releases.some(r => !r.prerelease)) {
+              const r = api(root + '/latest')
+              if (!releases.some(item => item.tag_name === r.tag_name && !item.prerelease)) throw Error('Latest not in release list')
+              const assets = r.assets.map(({state, size, browser_download_url}) => ({state, size, browser_download_url}))
+              latest = {tag_name:r.tag_name, draft:r.draft, prerelease:r.prerelease, published_at:r.published_at, assets}
+            }
+            const body = JSON.stringify({generatedAt, releases, latest})
+            const signature = createHmac('sha256', SYNC_KEY).update(body).digest('hex')
+            const response = await fetch('https://zgentfolio.com/api/release-sync', {
+              method:'POST', redirect:'error', signal:AbortSignal.timeout(30000), body,
+              headers:{'Content-Type':'application/json', 'X-Release-Signature':signature}
+            })
+            if (!response.ok) throw Error('Website returned HTTP ' + response.status)
+            const receipt = await response.json()
+            if (receipt.generatedAt !== generatedAt || receipt.count !== releases.length) throw Error('Unexpected sync receipt')
+            console.log('Synced %d public releases at %s', receipt.count, new Date(generatedAt).toISOString())
+          }
+          for (const delay of [0, 5000, 20000]) {
+            await pause(delay)
+            try { await sync(); break }
+            catch (error) {
+              if (delay === 20000) throw error
+              console.warn('Sync failed, retrying')
+            }
+          }
+          JS
