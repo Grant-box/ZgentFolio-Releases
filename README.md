@@ -16,7 +16,7 @@
 
 Zgent Folio 是一款适用于 Windows 和 macOS 的 **AI 求职助手**。找实习、参加校招或社招时，你可以按岗位管理投递，对照职位描述（JD）优化简历，再用投递时的那版简历准备笔试和模拟面试。
 
-**内测中，暂未开放下载。** [在线体验模拟面试 →](https://zgentfolio.com/#showcase)
+**内测版已开放下载。** [下载最新版本](https://github.com/Grant-box/ZgentFolio-Releases/releases/latest) · [在线体验模拟面试 →](https://zgentfolio.com/#showcase)
 
 ## 模拟面试，练一次项目追问
 
@@ -91,7 +91,11 @@ Zgent Folio 是一款适用于 Windows 和 macOS 的 **AI 求职助手**。找�
 
 ### 在哪里下载 Windows 或 macOS 客户端？
 
-开放下载后，前往 [Releases](https://github.com/Grant-box/ZgentFolio-Releases/releases) 的 **Assets** 选择 Windows 安装包（`.exe`）或 macOS 磁盘映像（`.dmg`）。本仓库用于产品介绍和客户端发布，不含应用源码。GitHub 的 **Download ZIP** 仅包含说明和图片。
+前往[最新版本](https://github.com/Grant-box/ZgentFolio-Releases/releases/latest) 的 **Assets**。Windows x64 下载 `.exe` 并运行安装程序。搭载 Apple 芯片的 Mac 下载并打开 `.dmg`，将 Zgent Folio 拖入「应用程序」。首次安装不需要下载 ZIP、分块索引或更新清单。
+
+内测安装包没有 Windows 商业代码签名或 Apple 公证，系统可能提示安全警告。请核对来源和文件的 SHA-256。后续可在「设置 → 关于」检查更新，Windows 确认后重启安装，Mac 校验下载后手动替换。
+
+本仓库用于产品介绍和客户端发布，GitHub 的 **Download ZIP** 仅包含说明和图片。
 
 ---
 

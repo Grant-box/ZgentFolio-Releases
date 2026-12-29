@@ -8,7 +8,7 @@
 - [产品介绍与常见问题](https://raw.githubusercontent.com/Grant-box/ZgentFolio-Releases/master/README.md): 中文介绍、使用场景、模型配置、数据存储和下载状态。
 - [English overview](https://raw.githubusercontent.com/Grant-box/ZgentFolio-Releases/master/README.en.md): Features, model requirements, privacy and distribution.
 - [Official website](https://zgentfolio.com/): Product examples and current download availability.
-- [GitHub Releases](https://github.com/Grant-box/ZgentFolio-Releases/releases): Public builds and release notes when available. The repository archive contains documentation and images, not application source or an installer.
+- [GitHub Releases](https://github.com/Grant-box/ZgentFolio-Releases/releases): Windows x64 (.exe) and Apple silicon (.dmg) beta installers and release notes. The repository archive contains documentation and images, not application source or an installer.
 
 ## User guide in Chinese
 

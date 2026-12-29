@@ -16,7 +16,7 @@
 
 Zgent Folio is an AI job application tracker and interview prep tool for Windows and macOS. For each role, it keeps the job description together with the resume you used, your practice history and your interview feedback.
 
-**Closed beta.** No public installer is available yet. This repository hosts product information and desktop releases. It does not contain the application source code.
+**Public beta.** [Download the latest release](https://github.com/Grant-box/ZgentFolio-Releases/releases/latest) for Windows x64 or Apple silicon Macs.
 
 ## Practice answering a question about your resume
 
@@ -57,6 +57,6 @@ Workspaces, resumes and practice records are stored on your computer. When you u
 
 ## Downloads and support
 
-Once a public build is available, open [GitHub Releases](https://github.com/Grant-box/ZgentFolio-Releases/releases) and look under **Assets** for Windows (`.exe`) or macOS (`.dmg`). The repository ZIP contains documentation and images only.
+Under **Assets** on the [latest release](https://github.com/Grant-box/ZgentFolio-Releases/releases/latest), run the `.exe` installer on Windows x64. On an Apple silicon Mac, open the `.dmg` and drag Zgent Folio into Applications. The beta has no Windows publisher certificate or Apple notarization. Your operating system may display a warning. Check the download source and SHA-256 before installing.
 
 [Report an issue](https://github.com/Grant-box/ZgentFolio-Releases/issues/new) with your operating system, app version and steps to reproduce. Issues are public. Redact personal information, resume content and API keys.
