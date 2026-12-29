@@ -1,34 +1,46 @@
 <p align="center">
-  <a href="https://zgentfolio.com/"><img src="./assets/folio.png" width="100%" alt="Zgent Folio · 一个岗位，一个专属工作区"></a>
+<a href="https://zgentfolio.com/#showcase">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/folio.png">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-zh-light.png">
+    <img src="./assets/folio.png" alt="Zgent Folio · 每一投，都有下文。前往官网体验模拟面试" width="100%">
+  </picture>
+</a>
 </p>
 
 <p align="center">
-  <a href="https://zgentfolio.com/"><strong>官网</strong></a> · <a href="https://zgentfolio.com/guide">指南</a> · <a href="https://github.com/Grant-box/ZgentFolio-Releases/releases">版本</a> · <a href="https://github.com/Grant-box/ZgentFolio-Releases/issues">反馈</a> · <a href="./README.en.md" lang="en">English</a>
+  <a href="https://zgentfolio.com/">官网</a> · <a href="https://zgentfolio.com/guide">使用指南</a> · <a href="https://github.com/Grant-box/ZgentFolio-Releases/releases">版本发布</a> · <a href="./README.en.md">English</a>
 </p>
 
 # Zgent Folio
 
-Zgent Folio 是一款适用于 Windows 和 macOS 的 **AI 求职助手**。无论是实习、校招还是社招，你都可以按岗位管理投递，对照职位描述（JD）优化简历。收到面试邀请后，打开对应的工作区，就能用当时投递的那版简历做模拟面试。
+Zgent Folio 是一款适用于 Windows 和 macOS 的 **AI 求职助手**。找实习、参加校招或社招时，你可以按岗位管理投递，对照职位描述（JD）优化简历，再用投递时的那版简历准备笔试和模拟面试。
 
-> **内测中，暂未开放下载。** 请关注 [GitHub Releases](https://github.com/Grant-box/ZgentFolio-Releases/releases) 获取发布信息。本仓库不含应用源码。
+**内测中，暂未开放下载。** [在线体验模拟面试 →](https://zgentfolio.com/#showcase)
 
-## 从投递到面试复盘
+## 模拟面试，练一次项目追问
+
+简历上写了「负责校园二手平台的订单模块」。面试官接着问「两人同时下单，怎么保证一件商品只卖一次？」你会怎么答？
 
 <p align="center">
-  <a href="https://zgentfolio.com/guide#start"><img src="./assets/workspace.svg" width="138" alt="岗位建档指南"></a>
-  <a href="https://zgentfolio.com/guide#interview"><img src="./assets/interview.svg" width="138" alt="模拟面试指南"></a>
-  <a href="https://zgentfolio.com/guide#practice"><img src="./assets/practice.svg" width="138" alt="笔试推荐指南"></a>
-  <a href="https://zgentfolio.com/guide#cards"><img src="./assets/cards.svg" width="138" alt="知识卡片指南"></a>
+<a href="https://zgentfolio.com/#showcase">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/mock-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/mock-light.png">
+    <img src="./assets/mock-dark.png" alt="Zgent Folio 官网模拟面试示例，围绕校园二手平台的并发下单和库存一致性提问" width="100%">
+  </picture>
+</a>
 </p>
 
-1. **岗位建档**　配置模型后，在「投递管理」保存公司、岗位和职位描述。选择「转为工作区」，上传简历，让 AI 对照岗位要求找出值得补充的项目细节。
-2. **AI 模拟面试**　选好面试类型和方向，AI 会根据你的回答继续追问。结束后查看评分和复盘报告。
-3. **笔试推荐**　根据岗位和薄弱项获取题单。做完后标记哪些能独立完成、哪些看过答案才懂。
-4. **知识卡片**　把面试或笔试复盘变成自测题。先试着回答，再看讲解，下次优先练没讲清楚的问题。
+先[建立岗位工作区](https://zgentfolio.com/guide#start)，把职位描述和简历放在一起。接下来，按你想练的方向继续。
 
-## 怎样按岗位优化简历？
+- **[模拟面试](https://zgentfolio.com/guide#interview)**　选好面试类型，AI 会根据你的回答继续追问。结束后查看评分和复盘报告。
+- **[笔试推荐](https://zgentfolio.com/guide#practice)**　根据岗位和薄弱项获取题单，标记哪些能独立完成、哪些看过答案才懂。
+- **[知识卡片](https://zgentfolio.com/guide#cards)**　把复盘里的问题变成自测题。先试着回答，再看讲解，下次优先练还没讲清楚的问题。
 
-假设你做过校园二手交易平台，简历上只写了「负责订单模块」。用同一份简历为两个岗位分别建档，对照各自的 JD，看看哪些细节值得写，哪些问题需要提前练。
+## 同一段经历，两种准备方式
+
+同样是校园二手交易平台，投后端开发和产品经理时，简历要突出哪些细节？面试又会问到什么？
 
 | 环节 | 后端开发 | 产品经理 |
 | :--- | :--- | :--- |
@@ -42,7 +54,12 @@ Zgent Folio 是一款适用于 Windows 和 macOS 的 **AI 求职助手**。无�
 
 把笔试截止、面试时间和 Offer 答复日期放进同一张求职日历。面试前，回到对应岗位就能查到当时投的那版简历。
 
+<details>
+<summary><strong>查看投递看板截图</strong> · 求职日历与近期日程</summary>
+
 ![Zgent Folio 投递看板，显示求职日历、近期日程和最近投递](./assets/home.webp)
+
+</details>
 
 <details>
 <summary><strong>查看投递管理截图</strong> · 按公司、岗位和状态查找记录</summary>
@@ -74,7 +91,7 @@ Zgent Folio 是一款适用于 Windows 和 macOS 的 **AI 求职助手**。无�
 
 ### 在哪里下载 Windows 或 macOS 客户端？
 
-开放下载后，前往 [Releases](https://github.com/Grant-box/ZgentFolio-Releases/releases) 的 **Assets** 选择 Windows 安装包（`.exe`）或 macOS 磁盘映像（`.dmg`）。GitHub 的 **Download ZIP** 仅包含本仓库的介绍和图片。
+开放下载后，前往 [Releases](https://github.com/Grant-box/ZgentFolio-Releases/releases) 的 **Assets** 选择 Windows 安装包（`.exe`）或 macOS 磁盘映像（`.dmg`）。本仓库用于产品介绍和客户端发布，不含应用源码。GitHub 的 **Download ZIP** 仅包含说明和图片。
 
 ---
 
