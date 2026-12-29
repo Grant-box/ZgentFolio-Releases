@@ -1,0 +1,18 @@
+# Zgent Folio
+
+> Zgent Folio 是一款适用于 Windows 和 macOS 的 AI 求职助手。每个岗位工作区保留对应的职位描述、简历版本和练习记录。
+> Zgent Folio is a desktop job application tracker for candidates who want to tailor resumes, practice for assessments and rehearse interviews for specific roles.
+
+## Product and availability
+
+- [产品介绍与常见问题](https://raw.githubusercontent.com/Grant-box/ZgentFolio-Releases/master/README.md): 中文介绍、使用场景、模型配置、数据存储和下载状态。
+- [English overview](https://raw.githubusercontent.com/Grant-box/ZgentFolio-Releases/master/README.en.md): Features, model requirements, privacy and distribution.
+- [Official website](https://zgentfolio.com/): Product examples and current download availability.
+- [GitHub Releases](https://github.com/Grant-box/ZgentFolio-Releases/releases): Public builds and release notes when available. The repository archive contains documentation and images, not application source or an installer.
+
+## User guide in Chinese
+
+- [岗位建档与简历优化](https://zgentfolio.com/guide#start): Configure a model and pair a job description with a resume.
+- [模拟面试](https://zgentfolio.com/guide#interview): Practice follow-up questions and review feedback.
+- [笔试推荐](https://zgentfolio.com/guide#practice): Choose assessment practice and record difficulties.
+- [知识卡片](https://zgentfolio.com/guide#cards): Review mistakes using flashcards.

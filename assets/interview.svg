@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 152 112" width="152" height="112">
+  <title>模拟面试 · Zgent Folio</title>
+  <rect x="1" y="1" width="150" height="110" rx="16" fill="#f4efff" stroke="#dfd2fe"/>
+  <g fill="none" stroke="#223c64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M126 25l10-10m-9 0h9v9" stroke="#6941bf"/>
+    <path d="M30 53q0 6 6 6-6 0-6 6 0-6-6-6 6 0 6-6Z" fill="#ffe298" stroke-width="1.5"/>
+    <path d="M114 26v8m-4-4h8" stroke="#6941bf" stroke-width="1.6"/>
+    <g transform="rotate(-7 66 40)">
+      <path fill="#ad94fa" d="M42 34q0-11 11-11h29q11 0 11 11v12q0 11-11 11H63L50 65l2-8q-10 0-10-11Z"/>
+      <path stroke="#fff" d="M50 34q0-4 5-4h10"/>
+      <path d="M57 40v3m18-3v3m-14 2q5 6 10 0"/>
+    </g>
+    <g transform="rotate(7 91 55)">
+      <path fill="#fff" d="M72 51q0-9 9-9h21q9 0 9 9v7q0 9-9 9l2 7-12-7H81q-9 0-9-9Z"/>
+      <path d="M84 55h.2m7 0h.2m7 0h.2" stroke-width="3.4" stroke="#7654cc"/>
+    </g>
+  </g>
+  <g fill="#6941bf" font-weight="700">
+    <text x="15" y="25" font-size="13" font-family="Arial,sans-serif">02</text>
+    <text x="76" y="96" text-anchor="middle" font-size="16" letter-spacing="1" font-family="PingFang SC, Microsoft YaHei, sans-serif">模拟面试</text>
+  </g>
+</svg>
