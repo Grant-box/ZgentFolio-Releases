@@ -36,7 +36,9 @@ jobs:
           }))
           const root = 'repos/' + GITHUB_REPOSITORY + '/releases'
           const event = JSON.parse((await import('node:fs')).readFileSync(GITHUB_EVENT_PATH))
+          let stage
           async function sync() {
+            stage = 'GitHub release list'
             const generatedAt = Date.now()
             const releases = api(root + '?per_page=100', '--paginate', '--slurp').flat()
               .filter(r => !r.draft && r.published_at)
@@ -49,6 +51,7 @@ jobs:
             }
             let latest = null
             if (releases.some(r => !r.prerelease)) {
+              stage = 'GitHub Latest'
               const r = api(root + '/latest')
               if (!releases.some(item => item.tag_name === r.tag_name && !item.prerelease)) throw Error('Latest not in release list')
               const assets = r.assets.map(({state, size, browser_download_url}) => ({state, size, browser_download_url}))
@@ -56,6 +59,7 @@ jobs:
             }
             const body = JSON.stringify({generatedAt, releases, latest})
             const signature = createHmac('sha256', SYNC_KEY).update(body).digest('hex')
+            stage = 'Website delivery'
             const response = await fetch('https://zgentfolio.com/api/release-sync', {
               method:'POST', redirect:'error', signal:AbortSignal.timeout(30000), body,
               headers:{'Content-Type':'application/json', 'X-Release-Signature':signature}
@@ -63,14 +67,29 @@ jobs:
             if (!response.ok) throw Error('Website returned HTTP ' + response.status)
             const receipt = await response.json()
             if (receipt.generatedAt !== generatedAt || receipt.count !== releases.length) throw Error('Unexpected sync receipt')
-            console.log('Synced %d public releases at %s', receipt.count, new Date(generatedAt).toISOString())
+            stage = 'Website readback'
+            const index = releases.findIndex(r => r.tag_name === event.release?.tag_name)
+            const page = index < 0 ? 1 : Math.floor(index / 10) + 1
+            const live = await fetch('https://zgentfolio.com/api/releases?page=' + page, {
+              redirect:'error', signal:AbortSignal.timeout(15000)
+            })
+            if (!live.ok) throw Error('Website returned HTTP ' + live.status)
+            if (live.headers.get('X-Release-Cache') !== 'actions' ||
+                Date.parse(live.headers.get('X-Release-Checked-At')) !== generatedAt) throw Error('Stale website response')
+            const {entries} = await live.json()
+            const expected = releases.slice((page - 1) * 10, page * 10)
+            if (entries.length !== expected.length || expected.some((r,i) =>
+              entries[i].tag !== r.tag_name || (r.body?.trim() && !entries[i].notes.trim()))) {
+              throw Error('Unexpected website entries')
+            }
+            console.log('Synced and verified %d public releases at %s', receipt.count, new Date(generatedAt).toISOString())
           }
           for (const delay of [0, 5000, 20000]) {
             await pause(delay)
             try { await sync(); break }
             catch (error) {
               if (delay === 20000) throw error
-              console.warn('Sync failed, retrying')
+              console.warn('%s failed (%s), retrying', stage, error.cause?.code ?? error.message)
             }
           }
           JS
